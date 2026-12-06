@@ -1,0 +1,1534 @@
+{
+  "tool": "sepsis-timing",
+  "version": "0.1.0",
+  "note": "All data is synthetic. Windows are illustrative policy values, not the CMS specifications manual. A timing review, not clinical decision support.",
+  "policy": "Example sepsis bundle timing policy",
+  "totals": {
+    "encounter_rows": 908,
+    "event_rows": 6472,
+    "encounters": 905,
+    "assessed": 841,
+    "excluded": 64,
+    "bundle_met": 487,
+    "bundle_pct": 57.9,
+    "issues": 37,
+    "errors": 24,
+    "warnings": 13,
+    "flagged_encounters": 37
+  },
+  "rules": {
+    "SP001": {
+      "severity": "error",
+      "title": "Duplicate encounter",
+      "count": 3
+    },
+    "SP002": {
+      "severity": "error",
+      "title": "Event before arrival",
+      "count": 3
+    },
+    "SP003": {
+      "severity": "error",
+      "title": "Event after discharge",
+      "count": 3
+    },
+    "SP004": {
+      "severity": "warning",
+      "title": "Missing weight when fluids assessed",
+      "count": 4
+    },
+    "SP005": {
+      "severity": "warning",
+      "title": "Unknown event type",
+      "count": 3
+    },
+    "SP006": {
+      "severity": "error",
+      "title": "Unreadable timestamp or value",
+      "count": 4
+    },
+    "SP007": {
+      "severity": "error",
+      "title": "Timestamp in the future",
+      "count": 3
+    },
+    "SP008": {
+      "severity": "error",
+      "title": "Lactate value non-numeric or out of range",
+      "count": 4
+    },
+    "SP009": {
+      "severity": "error",
+      "title": "Fluid volume negative",
+      "count": 2
+    },
+    "SP010": {
+      "severity": "warning",
+      "title": "Antibiotic name not in policy list",
+      "count": 3
+    },
+    "SP011": {
+      "severity": "error",
+      "title": "Discharge before arrival",
+      "count": 2
+    },
+    "SP012": {
+      "severity": "warning",
+      "title": "Time zero not determinable",
+      "count": 3
+    }
+  },
+  "steps": [
+    {
+      "step": "lactate",
+      "n": 841,
+      "met": 804,
+      "missed": 37,
+      "pct": 95.6,
+      "in_bundle": true
+    },
+    {
+      "step": "blood_culture",
+      "n": 841,
+      "met": 810,
+      "missed": 31,
+      "pct": 96.3,
+      "in_bundle": true
+    },
+    {
+      "step": "antibiotic",
+      "n": 841,
+      "met": 688,
+      "missed": 153,
+      "pct": 81.8,
+      "in_bundle": true
+    },
+    {
+      "step": "cultures_first",
+      "n": 688,
+      "met": 635,
+      "missed": 53,
+      "pct": 92.3,
+      "in_bundle": true
+    },
+    {
+      "step": "repeat_lactate",
+      "n": 432,
+      "met": 368,
+      "missed": 64,
+      "pct": 85.2,
+      "in_bundle": true
+    },
+    {
+      "step": "fluids",
+      "n": 315,
+      "met": 229,
+      "missed": 86,
+      "pct": 72.7,
+      "in_bundle": true
+    },
+    {
+      "step": "vasopressor",
+      "n": 88,
+      "met": 70,
+      "missed": 18,
+      "pct": 79.5,
+      "in_bundle": true
+    }
+  ],
+  "groups": {
+    "month": [
+      {
+        "key": "2026-01",
+        "n": 217,
+        "met": 128,
+        "pct": 59.0,
+        "steps": {
+          "lactate": {
+            "n": 217,
+            "met": 208,
+            "pct": 95.9
+          },
+          "blood_culture": {
+            "n": 217,
+            "met": 209,
+            "pct": 96.3
+          },
+          "antibiotic": {
+            "n": 217,
+            "met": 174,
+            "pct": 80.2
+          },
+          "cultures_first": {
+            "n": 174,
+            "met": 162,
+            "pct": 93.1
+          },
+          "repeat_lactate": {
+            "n": 112,
+            "met": 96,
+            "pct": 85.7
+          },
+          "fluids": {
+            "n": 80,
+            "met": 59,
+            "pct": 73.8
+          },
+          "vasopressor": {
+            "n": 21,
+            "met": 18,
+            "pct": 85.7
+          }
+        }
+      },
+      {
+        "key": "2026-02",
+        "n": 190,
+        "met": 112,
+        "pct": 58.9,
+        "steps": {
+          "lactate": {
+            "n": 190,
+            "met": 181,
+            "pct": 95.3
+          },
+          "blood_culture": {
+            "n": 190,
+            "met": 184,
+            "pct": 96.8
+          },
+          "antibiotic": {
+            "n": 190,
+            "met": 161,
+            "pct": 84.7
+          },
+          "cultures_first": {
+            "n": 161,
+            "met": 146,
+            "pct": 90.7
+          },
+          "repeat_lactate": {
+            "n": 96,
+            "met": 85,
+            "pct": 88.5
+          },
+          "fluids": {
+            "n": 68,
+            "met": 49,
+            "pct": 72.1
+          },
+          "vasopressor": {
+            "n": 12,
+            "met": 10,
+            "pct": 83.3
+          }
+        }
+      },
+      {
+        "key": "2026-03",
+        "n": 210,
+        "met": 117,
+        "pct": 55.7,
+        "steps": {
+          "lactate": {
+            "n": 210,
+            "met": 201,
+            "pct": 95.7
+          },
+          "blood_culture": {
+            "n": 210,
+            "met": 200,
+            "pct": 95.2
+          },
+          "antibiotic": {
+            "n": 210,
+            "met": 168,
+            "pct": 80.0
+          },
+          "cultures_first": {
+            "n": 168,
+            "met": 155,
+            "pct": 92.3
+          },
+          "repeat_lactate": {
+            "n": 102,
+            "met": 86,
+            "pct": 84.3
+          },
+          "fluids": {
+            "n": 78,
+            "met": 53,
+            "pct": 67.9
+          },
+          "vasopressor": {
+            "n": 25,
+            "met": 17,
+            "pct": 68.0
+          }
+        }
+      },
+      {
+        "key": "2026-04",
+        "n": 220,
+        "met": 128,
+        "pct": 58.2,
+        "steps": {
+          "lactate": {
+            "n": 220,
+            "met": 210,
+            "pct": 95.5
+          },
+          "blood_culture": {
+            "n": 220,
+            "met": 214,
+            "pct": 97.3
+          },
+          "antibiotic": {
+            "n": 220,
+            "met": 183,
+            "pct": 83.2
+          },
+          "cultures_first": {
+            "n": 183,
+            "met": 170,
+            "pct": 92.9
+          },
+          "repeat_lactate": {
+            "n": 121,
+            "met": 100,
+            "pct": 82.6
+          },
+          "fluids": {
+            "n": 87,
+            "met": 67,
+            "pct": 77.0
+          },
+          "vasopressor": {
+            "n": 29,
+            "met": 24,
+            "pct": 82.8
+          }
+        }
+      },
+      {
+        "key": "2026-05",
+        "n": 4,
+        "met": 2,
+        "pct": 50.0,
+        "steps": {
+          "lactate": {
+            "n": 4,
+            "met": 4,
+            "pct": 100.0
+          },
+          "blood_culture": {
+            "n": 4,
+            "met": 3,
+            "pct": 75.0
+          },
+          "antibiotic": {
+            "n": 4,
+            "met": 2,
+            "pct": 50.0
+          },
+          "cultures_first": {
+            "n": 2,
+            "met": 2,
+            "pct": 100.0
+          },
+          "repeat_lactate": {
+            "n": 1,
+            "met": 1,
+            "pct": 100.0
+          },
+          "fluids": {
+            "n": 2,
+            "met": 1,
+            "pct": 50.0
+          },
+          "vasopressor": {
+            "n": 1,
+            "met": 1,
+            "pct": 100.0
+          }
+        }
+      }
+    ],
+    "location": [
+      {
+        "key": "ED",
+        "n": 524,
+        "met": 348,
+        "pct": 66.4,
+        "steps": {
+          "lactate": {
+            "n": 524,
+            "met": 506,
+            "pct": 96.6
+          },
+          "blood_culture": {
+            "n": 524,
+            "met": 515,
+            "pct": 98.3
+          },
+          "antibiotic": {
+            "n": 524,
+            "met": 485,
+            "pct": 92.6
+          },
+          "cultures_first": {
+            "n": 485,
+            "met": 453,
+            "pct": 93.4
+          },
+          "repeat_lactate": {
+            "n": 268,
+            "met": 226,
+            "pct": 84.3
+          },
+          "fluids": {
+            "n": 198,
+            "met": 139,
+            "pct": 70.2
+          },
+          "vasopressor": {
+            "n": 58,
+            "met": 44,
+            "pct": 75.9
+          }
+        }
+      },
+      {
+        "key": "INPATIENT",
+        "n": 239,
+        "met": 85,
+        "pct": 35.6,
+        "steps": {
+          "lactate": {
+            "n": 239,
+            "met": 222,
+            "pct": 92.9
+          },
+          "blood_culture": {
+            "n": 239,
+            "met": 219,
+            "pct": 91.6
+          },
+          "antibiotic": {
+            "n": 239,
+            "met": 134,
+            "pct": 56.1
+          },
+          "cultures_first": {
+            "n": 134,
+            "met": 116,
+            "pct": 86.6
+          },
+          "repeat_lactate": {
+            "n": 122,
+            "met": 106,
+            "pct": 86.9
+          },
+          "fluids": {
+            "n": 86,
+            "met": 67,
+            "pct": 77.9
+          },
+          "vasopressor": {
+            "n": 19,
+            "met": 17,
+            "pct": 89.5
+          }
+        }
+      },
+      {
+        "key": "TRANSFER",
+        "n": 78,
+        "met": 54,
+        "pct": 69.2,
+        "steps": {
+          "lactate": {
+            "n": 78,
+            "met": 76,
+            "pct": 97.4
+          },
+          "blood_culture": {
+            "n": 78,
+            "met": 76,
+            "pct": 97.4
+          },
+          "antibiotic": {
+            "n": 78,
+            "met": 69,
+            "pct": 88.5
+          },
+          "cultures_first": {
+            "n": 69,
+            "met": 66,
+            "pct": 95.7
+          },
+          "repeat_lactate": {
+            "n": 42,
+            "met": 36,
+            "pct": 85.7
+          },
+          "fluids": {
+            "n": 31,
+            "met": 23,
+            "pct": 74.2
+          },
+          "vasopressor": {
+            "n": 11,
+            "met": 9,
+            "pct": 81.8
+          }
+        }
+      }
+    ],
+    "shift": [
+      {
+        "key": "day",
+        "n": 487,
+        "met": 296,
+        "pct": 60.8,
+        "steps": {
+          "lactate": {
+            "n": 487,
+            "met": 469,
+            "pct": 96.3
+          },
+          "blood_culture": {
+            "n": 487,
+            "met": 470,
+            "pct": 96.5
+          },
+          "antibiotic": {
+            "n": 487,
+            "met": 435,
+            "pct": 89.3
+          },
+          "cultures_first": {
+            "n": 435,
+            "met": 391,
+            "pct": 89.9
+          },
+          "repeat_lactate": {
+            "n": 252,
+            "met": 213,
+            "pct": 84.5
+          },
+          "fluids": {
+            "n": 194,
+            "met": 141,
+            "pct": 72.7
+          },
+          "vasopressor": {
+            "n": 53,
+            "met": 44,
+            "pct": 83.0
+          }
+        }
+      },
+      {
+        "key": "night",
+        "n": 354,
+        "met": 191,
+        "pct": 54.0,
+        "steps": {
+          "lactate": {
+            "n": 354,
+            "met": 335,
+            "pct": 94.6
+          },
+          "blood_culture": {
+            "n": 354,
+            "met": 340,
+            "pct": 96.0
+          },
+          "antibiotic": {
+            "n": 354,
+            "met": 253,
+            "pct": 71.5
+          },
+          "cultures_first": {
+            "n": 253,
+            "met": 244,
+            "pct": 96.4
+          },
+          "repeat_lactate": {
+            "n": 180,
+            "met": 155,
+            "pct": 86.1
+          },
+          "fluids": {
+            "n": 121,
+            "met": 88,
+            "pct": 72.7
+          },
+          "vasopressor": {
+            "n": 35,
+            "met": 26,
+            "pct": 74.3
+          }
+        }
+      }
+    ],
+    "weekday": [
+      {
+        "key": "Mon",
+        "n": 127,
+        "met": 76,
+        "pct": 59.8,
+        "steps": {
+          "lactate": {
+            "n": 127,
+            "met": 119,
+            "pct": 93.7
+          },
+          "blood_culture": {
+            "n": 127,
+            "met": 125,
+            "pct": 98.4
+          },
+          "antibiotic": {
+            "n": 127,
+            "met": 103,
+            "pct": 81.1
+          },
+          "cultures_first": {
+            "n": 103,
+            "met": 94,
+            "pct": 91.3
+          },
+          "repeat_lactate": {
+            "n": 50,
+            "met": 40,
+            "pct": 80.0
+          },
+          "fluids": {
+            "n": 46,
+            "met": 39,
+            "pct": 84.8
+          },
+          "vasopressor": {
+            "n": 8,
+            "met": 7,
+            "pct": 87.5
+          }
+        }
+      },
+      {
+        "key": "Tue",
+        "n": 115,
+        "met": 59,
+        "pct": 51.3,
+        "steps": {
+          "lactate": {
+            "n": 115,
+            "met": 111,
+            "pct": 96.5
+          },
+          "blood_culture": {
+            "n": 115,
+            "met": 111,
+            "pct": 96.5
+          },
+          "antibiotic": {
+            "n": 115,
+            "met": 95,
+            "pct": 82.6
+          },
+          "cultures_first": {
+            "n": 95,
+            "met": 84,
+            "pct": 88.4
+          },
+          "repeat_lactate": {
+            "n": 69,
+            "met": 57,
+            "pct": 82.6
+          },
+          "fluids": {
+            "n": 54,
+            "met": 35,
+            "pct": 64.8
+          },
+          "vasopressor": {
+            "n": 13,
+            "met": 8,
+            "pct": 61.5
+          }
+        }
+      },
+      {
+        "key": "Wed",
+        "n": 112,
+        "met": 68,
+        "pct": 60.7,
+        "steps": {
+          "lactate": {
+            "n": 112,
+            "met": 110,
+            "pct": 98.2
+          },
+          "blood_culture": {
+            "n": 112,
+            "met": 111,
+            "pct": 99.1
+          },
+          "antibiotic": {
+            "n": 112,
+            "met": 93,
+            "pct": 83.0
+          },
+          "cultures_first": {
+            "n": 93,
+            "met": 86,
+            "pct": 92.5
+          },
+          "repeat_lactate": {
+            "n": 66,
+            "met": 56,
+            "pct": 84.8
+          },
+          "fluids": {
+            "n": 39,
+            "met": 30,
+            "pct": 76.9
+          },
+          "vasopressor": {
+            "n": 12,
+            "met": 11,
+            "pct": 91.7
+          }
+        }
+      },
+      {
+        "key": "Thu",
+        "n": 129,
+        "met": 75,
+        "pct": 58.1,
+        "steps": {
+          "lactate": {
+            "n": 129,
+            "met": 124,
+            "pct": 96.1
+          },
+          "blood_culture": {
+            "n": 129,
+            "met": 122,
+            "pct": 94.6
+          },
+          "antibiotic": {
+            "n": 129,
+            "met": 108,
+            "pct": 83.7
+          },
+          "cultures_first": {
+            "n": 108,
+            "met": 101,
+            "pct": 93.5
+          },
+          "repeat_lactate": {
+            "n": 72,
+            "met": 61,
+            "pct": 84.7
+          },
+          "fluids": {
+            "n": 52,
+            "met": 39,
+            "pct": 75.0
+          },
+          "vasopressor": {
+            "n": 11,
+            "met": 10,
+            "pct": 90.9
+          }
+        }
+      },
+      {
+        "key": "Fri",
+        "n": 139,
+        "met": 79,
+        "pct": 56.8,
+        "steps": {
+          "lactate": {
+            "n": 139,
+            "met": 133,
+            "pct": 95.7
+          },
+          "blood_culture": {
+            "n": 139,
+            "met": 131,
+            "pct": 94.2
+          },
+          "antibiotic": {
+            "n": 139,
+            "met": 112,
+            "pct": 80.6
+          },
+          "cultures_first": {
+            "n": 112,
+            "met": 106,
+            "pct": 94.6
+          },
+          "repeat_lactate": {
+            "n": 66,
+            "met": 60,
+            "pct": 90.9
+          },
+          "fluids": {
+            "n": 49,
+            "met": 32,
+            "pct": 65.3
+          },
+          "vasopressor": {
+            "n": 17,
+            "met": 12,
+            "pct": 70.6
+          }
+        }
+      },
+      {
+        "key": "Sat",
+        "n": 116,
+        "met": 72,
+        "pct": 62.1,
+        "steps": {
+          "lactate": {
+            "n": 116,
+            "met": 109,
+            "pct": 94.0
+          },
+          "blood_culture": {
+            "n": 116,
+            "met": 113,
+            "pct": 97.4
+          },
+          "antibiotic": {
+            "n": 116,
+            "met": 94,
+            "pct": 81.0
+          },
+          "cultures_first": {
+            "n": 94,
+            "met": 91,
+            "pct": 96.8
+          },
+          "repeat_lactate": {
+            "n": 56,
+            "met": 48,
+            "pct": 85.7
+          },
+          "fluids": {
+            "n": 36,
+            "met": 24,
+            "pct": 66.7
+          },
+          "vasopressor": {
+            "n": 10,
+            "met": 10,
+            "pct": 100.0
+          }
+        }
+      },
+      {
+        "key": "Sun",
+        "n": 103,
+        "met": 58,
+        "pct": 56.3,
+        "steps": {
+          "lactate": {
+            "n": 103,
+            "met": 98,
+            "pct": 95.1
+          },
+          "blood_culture": {
+            "n": 103,
+            "met": 97,
+            "pct": 94.2
+          },
+          "antibiotic": {
+            "n": 103,
+            "met": 83,
+            "pct": 80.6
+          },
+          "cultures_first": {
+            "n": 83,
+            "met": 73,
+            "pct": 88.0
+          },
+          "repeat_lactate": {
+            "n": 53,
+            "met": 46,
+            "pct": 86.8
+          },
+          "fluids": {
+            "n": 39,
+            "met": 30,
+            "pct": 76.9
+          },
+          "vasopressor": {
+            "n": 17,
+            "met": 12,
+            "pct": 70.6
+          }
+        }
+      }
+    ]
+  },
+  "delays": [
+    {
+      "step": "lactate",
+      "n": 841,
+      "timed": 830,
+      "never": 11,
+      "median": 36.0,
+      "p90": 76.2,
+      "window": 180.0,
+      "late": 26
+    },
+    {
+      "step": "blood_culture",
+      "n": 841,
+      "timed": 830,
+      "never": 11,
+      "median": 41.0,
+      "p90": 84.0,
+      "window": 180.0,
+      "late": 20
+    },
+    {
+      "step": "antibiotic",
+      "n": 841,
+      "timed": 805,
+      "never": 36,
+      "median": 88.0,
+      "p90": 256.8,
+      "window": 180.0,
+      "late": 117
+    },
+    {
+      "step": "cultures_first",
+      "n": 688,
+      "timed": 0,
+      "never": 688,
+      "median": null,
+      "p90": null,
+      "window": null,
+      "late": 0
+    },
+    {
+      "step": "repeat_lactate",
+      "n": 432,
+      "timed": 419,
+      "never": 13,
+      "median": 218.0,
+      "p90": 404.4,
+      "window": 360.0,
+      "late": 51
+    },
+    {
+      "step": "fluids",
+      "n": 315,
+      "timed": 268,
+      "never": 47,
+      "median": 106.0,
+      "p90": 201.6,
+      "window": 180.0,
+      "late": 39
+    },
+    {
+      "step": "vasopressor",
+      "n": 88,
+      "timed": 84,
+      "never": 4,
+      "median": 118.5,
+      "p90": 414.5,
+      "window": 360.0,
+      "late": 14
+    }
+  ],
+  "failing": [
+    {
+      "step": "antibiotic",
+      "encounters": 153,
+      "share": 43.2,
+      "sole": 107
+    },
+    {
+      "step": "fluids",
+      "encounters": 86,
+      "share": 24.3,
+      "sole": 59
+    },
+    {
+      "step": "repeat_lactate",
+      "encounters": 64,
+      "share": 18.1,
+      "sole": 43
+    },
+    {
+      "step": "cultures_first",
+      "encounters": 53,
+      "share": 15.0,
+      "sole": 33
+    },
+    {
+      "step": "lactate",
+      "encounters": 37,
+      "share": 10.5,
+      "sole": 23
+    },
+    {
+      "step": "blood_culture",
+      "encounters": 31,
+      "share": 8.8,
+      "sole": 0
+    },
+    {
+      "step": "vasopressor",
+      "encounters": 18,
+      "share": 5.1,
+      "sole": 9
+    }
+  ],
+  "fluids": {
+    "n": 315,
+    "met": 229,
+    "pct": 72.7,
+    "median_ratio_pct": 110.7,
+    "median_ml_per_kg": 33.2,
+    "under_half": 40
+  },
+  "ordering": {
+    "n": 688,
+    "met": 635,
+    "missed": 53,
+    "pct": 92.3
+  },
+  "exclusions": [
+    {
+      "reason": "disposition:comfort_care",
+      "n": 32
+    },
+    {
+      "reason": "disposition:left_before_treatment",
+      "n": 29
+    },
+    {
+      "reason": "short_stay",
+      "n": 0
+    },
+    {
+      "reason": "unusable_record",
+      "n": 0
+    },
+    {
+      "reason": "time_zero_not_determinable",
+      "n": 3
+    },
+    {
+      "reason": "no_step_due",
+      "n": 0
+    },
+    {
+      "reason": "assessed",
+      "n": 841
+    }
+  ],
+  "story": {
+    "cells": {
+      "ED/day": {
+        "n": 328,
+        "missed": 17,
+        "pct": 5.2
+      },
+      "ED/night": {
+        "n": 196,
+        "missed": 22,
+        "pct": 11.2
+      },
+      "INPATIENT/day": {
+        "n": 123,
+        "missed": 33,
+        "pct": 26.8
+      },
+      "INPATIENT/night": {
+        "n": 116,
+        "missed": 72,
+        "pct": 62.1
+      }
+    },
+    "ed": {
+      "n": 524,
+      "missed": 39,
+      "pct": 7.4
+    },
+    "inpatient": {
+      "n": 239,
+      "missed": 105,
+      "pct": 43.9
+    }
+  },
+  "timeline": [
+    {
+      "id": "E000002",
+      "location": "INPATIENT",
+      "t0": "2026-01-02T04:00",
+      "failing": [
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          34.0,
+          ""
+        ],
+        "blood_culture": [
+          "met",
+          65.0,
+          ""
+        ],
+        "antibiotic": [
+          "missed",
+          413.0,
+          "413 min after time zero"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "met",
+          324.0,
+          ""
+        ],
+        "fluids": [
+          "na",
+          null,
+          "not hypotensive and lactate not high"
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "suspicion",
+          0.0,
+          "abdominal"
+        ],
+        [
+          "lactate",
+          34.0,
+          "2.3"
+        ],
+        [
+          "organ_dysfunction",
+          60.0,
+          "creatinine rise"
+        ],
+        [
+          "blood_culture",
+          65.0,
+          "2"
+        ],
+        [
+          "lactate",
+          324.0,
+          "1.6"
+        ],
+        [
+          "antibiotic",
+          413.0,
+          "ceftazidime"
+        ]
+      ]
+    },
+    {
+      "id": "E000003",
+      "location": "INPATIENT",
+      "t0": "2026-01-02T05:50",
+      "failing": [
+        "blood_culture",
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          17.0,
+          ""
+        ],
+        "blood_culture": [
+          "missed",
+          268.0,
+          "268 min after time zero"
+        ],
+        "antibiotic": [
+          "missed",
+          276.0,
+          "276 min after time zero"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "na",
+          null,
+          "initial lactate not elevated"
+        ],
+        "fluids": [
+          "na",
+          null,
+          "not hypotensive and lactate not high"
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "suspicion",
+          0.0,
+          "urinary"
+        ],
+        [
+          "organ_dysfunction",
+          0.0,
+          "sbp below 90"
+        ],
+        [
+          "lactate",
+          17.0,
+          "1.9"
+        ],
+        [
+          "blood_culture",
+          268.0,
+          "2"
+        ],
+        [
+          "antibiotic",
+          276.0,
+          "cefepime"
+        ]
+      ]
+    },
+    {
+      "id": "E000016",
+      "location": "INPATIENT",
+      "t0": "2026-01-03T19:27",
+      "failing": [
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          72.0,
+          ""
+        ],
+        "blood_culture": [
+          "met",
+          46.0,
+          ""
+        ],
+        "antibiotic": [
+          "missed",
+          388.0,
+          "388 min after time zero"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "met",
+          282.0,
+          ""
+        ],
+        "fluids": [
+          "na",
+          null,
+          "not hypotensive and lactate not high"
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "organ_dysfunction",
+          0.0,
+          "bilirubin rise"
+        ],
+        [
+          "blood_culture",
+          46.0,
+          "2"
+        ],
+        [
+          "suspicion",
+          48.0,
+          "abdominal"
+        ],
+        [
+          "lactate",
+          72.0,
+          "2.6"
+        ],
+        [
+          "lactate",
+          282.0,
+          "1.8"
+        ],
+        [
+          "antibiotic",
+          388.0,
+          "cefepime"
+        ]
+      ]
+    },
+    {
+      "id": "E000023",
+      "location": "INPATIENT",
+      "t0": "2026-01-05T09:47",
+      "failing": [
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          19.0,
+          ""
+        ],
+        "blood_culture": [
+          "met",
+          29.0,
+          ""
+        ],
+        "antibiotic": [
+          "missed",
+          251.0,
+          "251 min after time zero"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "na",
+          null,
+          "initial lactate not elevated"
+        ],
+        "fluids": [
+          "na",
+          null,
+          "not hypotensive and lactate not high"
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "suspicion",
+          0.0,
+          "abdominal"
+        ],
+        [
+          "lactate",
+          19.0,
+          "1.0"
+        ],
+        [
+          "blood_culture",
+          29.0,
+          "2"
+        ],
+        [
+          "organ_dysfunction",
+          89.0,
+          "bilirubin rise"
+        ],
+        [
+          "antibiotic",
+          251.0,
+          "ceftazidime"
+        ]
+      ]
+    },
+    {
+      "id": "E000045",
+      "location": "INPATIENT",
+      "t0": "2026-01-07T17:54",
+      "failing": [
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          55.0,
+          ""
+        ],
+        "blood_culture": [
+          "met",
+          51.0,
+          ""
+        ],
+        "antibiotic": [
+          "missed",
+          null,
+          "never done"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "met",
+          106.0,
+          ""
+        ],
+        "fluids": [
+          "met",
+          127.0,
+          ""
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "suspicion",
+          0.0,
+          "abdominal"
+        ],
+        [
+          "hypotension",
+          20.0,
+          "transient"
+        ],
+        [
+          "blood_culture",
+          51.0,
+          "2"
+        ],
+        [
+          "lactate",
+          55.0,
+          "4.9"
+        ],
+        [
+          "organ_dysfunction",
+          78.0,
+          "altered mentation"
+        ],
+        [
+          "fluid",
+          99.0,
+          "1500"
+        ],
+        [
+          "lactate",
+          106.0,
+          "3.4"
+        ],
+        [
+          "fluid",
+          127.0,
+          "950"
+        ]
+      ]
+    },
+    {
+      "id": "E000052",
+      "location": "INPATIENT",
+      "t0": "2026-01-10T20:17",
+      "failing": [
+        "antibiotic"
+      ],
+      "steps": {
+        "lactate": [
+          "met",
+          15.0,
+          ""
+        ],
+        "blood_culture": [
+          "met",
+          46.0,
+          ""
+        ],
+        "antibiotic": [
+          "missed",
+          225.0,
+          "225 min after time zero"
+        ],
+        "cultures_first": [
+          "na",
+          null,
+          "no antibiotic in window"
+        ],
+        "repeat_lactate": [
+          "na",
+          null,
+          "initial lactate not elevated"
+        ],
+        "fluids": [
+          "na",
+          null,
+          "not hypotensive and lactate not high"
+        ],
+        "vasopressor": [
+          "na",
+          null,
+          "no persistent hypotension"
+        ]
+      },
+      "events": [
+        [
+          "organ_dysfunction",
+          0.0,
+          "creatinine rise"
+        ],
+        [
+          "lactate",
+          15.0,
+          "1.1"
+        ],
+        [
+          "blood_culture",
+          46.0,
+          "2"
+        ],
+        [
+          "suspicion",
+          84.0,
+          "abdominal"
+        ],
+        [
+          "antibiotic",
+          225.0,
+          "piperacillin-tazobactam"
+        ]
+      ]
+    }
+  ]
+}

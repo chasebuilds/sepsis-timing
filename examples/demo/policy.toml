@@ -1,0 +1,81 @@
+# sepsis-timing policy. Every number here is an ILLUSTRATIVE EXAMPLE for a made-up program.
+# Set the windows to your own program's definitions. This is not the CMS specifications manual,
+# not an official abstraction rule set and not clinical decision support.
+
+[policy]
+name = "Example sepsis bundle timing policy"
+# Timestamps after this moment are flagged as in the future (SP007). Leave it out to skip.
+as_of = "2026-05-20T00:00"
+# Weight-based crystalloid target and the share of it that counts as met.
+fluid_ml_per_kg = 30
+fluid_min_fraction = 1.0
+# Hypotension documented this many hours after time zero triggers the fluid and pressor steps.
+trigger_window_hours = 6
+
+[time_zero]
+# triage: the first triage event. criteria: suspicion of infection plus organ dysfunction
+# documented within window_hours of each other. criteria_then_triage: criteria, else triage.
+method = "criteria"
+# earliest or latest of the two criteria times becomes time zero.
+anchor = "earliest"
+window_hours = 6
+
+[shifts]
+# Time zero from day_start up to day_end is the day shift; the rest is night.
+day_start = 7
+day_end = 19
+
+[lactate]
+# Readings outside this range are flagged (SP008).
+min = 0.1
+max = 30.0
+# Repeat lactate is due above this value; fluids are due at or above the high value.
+elevated = 2.0
+high = 4.0
+
+[locations]
+names = ["ED", "INPATIENT", "TRANSFER"]
+
+[antibiotics]
+names = ["cefepime", "ceftriaxone", "ceftazidime", "meropenem", "ertapenem",
+         "piperacillin-tazobactam", "levofloxacin"]
+
+[steps.lactate]
+window_hours = 3
+lookback_hours = 6
+in_bundle = true
+
+[steps.blood_culture]
+window_hours = 3
+lookback_hours = 6
+in_bundle = true
+
+[steps.antibiotic]
+window_hours = 3
+lookback_hours = 6
+in_bundle = true
+
+[steps.cultures_first]
+in_bundle = true
+
+[steps.repeat_lactate]
+window_hours = 6
+in_bundle = true
+
+[steps.fluids]
+window_hours = 3
+lookback_hours = 0
+in_bundle = true
+
+[steps.vasopressor]
+window_hours = 6
+lookback_hours = 0
+in_bundle = true
+
+[exclusions]
+# Dispositions that leave an encounter out of the rates (listed in the exclusions table).
+dispositions = ["comfort_care", "left_before_treatment"]
+# Arrival locations to leave out, for example ["TRANSFER"] to drop transfers in.
+arrival_locations = []
+# Leave out encounters whose stay is shorter than this many hours (0 turns it off).
+min_stay_hours = 0

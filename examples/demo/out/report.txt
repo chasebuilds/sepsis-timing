@@ -1,0 +1,95 @@
+sepsis-timing report: Example sepsis bundle timing policy
+All data is synthetic. Windows are illustrative policy values, not the CMS specifications manual. A timing review, not clinical decision support.
+
+905 encounters (908 rows, 6472 event rows); 841 assessed, 64 excluded.
+All-or-none bundle met: 487 of 841 (57.9%).
+37 findings (24 error, 13 warning) on 37 encounters.
+
+Steps (met of due)
+step                         due  met  missed  pct
+Initial lactate              841  804  37      95.6%
+Blood cultures               841  810  31      96.3%
+Broad-spectrum antibiotic    841  688  153     81.8%
+Cultures before antibiotics  688  635  53      92.3%
+Repeat lactate               432  368  64      85.2%
+Crystalloid volume           315  229  86      72.7%
+Vasopressors                 88   70   18      79.5%
+
+Most common failing steps (among bundle misses)
+step                         encounters  share  only failing
+Broad-spectrum antibiotic    153         43.2%  107
+Crystalloid volume           86          24.3%  59
+Repeat lactate               64          18.1%  43
+Cultures before antibiotics  53          15.0%  33
+Initial lactate              37          10.5%  23
+Blood cultures               31          8.8%   0
+Vasopressors                 18          5.1%   9
+
+Bundle rate by month
+month    n    met  pct
+2026-01  217  128  59.0%
+2026-02  190  112  58.9%
+2026-03  210  117  55.7%
+2026-04  220  128  58.2%
+2026-05  4    2    50.0%
+
+Bundle rate by location
+location   n    met  pct
+ED         524  348  66.4%
+INPATIENT  239  85   35.6%
+TRANSFER   78   54   69.2%
+
+Bundle rate by shift
+shift  n    met  pct
+day    487  296  60.8%
+night  354  191  54.0%
+
+Bundle rate by weekday
+weekday  n    met  pct
+Mon      127  76   59.8%
+Tue      115  59   51.3%
+Wed      112  68   60.7%
+Thu      129  75   58.1%
+Fri      139  79   56.8%
+Sat      116  72   62.1%
+Sun      103  58   56.3%
+
+Delay from time zero (minutes)
+step                         timed  never  median  p90    window
+Initial lactate              830    11     36.0    76.2   180.0
+Blood cultures               830    11     41.0    84.0   180.0
+Broad-spectrum antibiotic    805    36     88.0    256.8  180.0
+Cultures before antibiotics  0      688    None    None   None
+Repeat lactate               419    13     218.0   404.4  360.0
+Crystalloid volume           268    47     106.0   201.6  180.0
+Vasopressors                 84     4      118.5   414.5  360.0
+
+Fluids: 229 of 315 met the weight-based target (72.7%); median 33.2 mL/kg given in the window.
+Cultures before antibiotics: 635 of 688 (92.3%).
+
+Antibiotic window missed: ED 7.4% (524), inpatient 43.9% (239); inpatient night 62.1% against day 26.8%.
+
+Exclusions
+reason                             encounters
+disposition:comfort_care           32
+disposition:left_before_treatment  29
+short_stay                         0
+unusable_record                    0
+time_zero_not_determinable         3
+no_step_due                        0
+assessed                           841
+
+Findings by rule
+rule   severity  count  title
+SP001  error     3      Duplicate encounter
+SP002  error     3      Event before arrival
+SP003  error     3      Event after discharge
+SP004  warning   4      Missing weight when fluids assessed
+SP005  warning   3      Unknown event type
+SP006  error     4      Unreadable timestamp or value
+SP007  error     3      Timestamp in the future
+SP008  error     4      Lactate value non-numeric or out of range
+SP009  error     2      Fluid volume negative
+SP010  warning   3      Antibiotic name not in policy list
+SP011  error     2      Discharge before arrival
+SP012  warning   3      Time zero not determinable

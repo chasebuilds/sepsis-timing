@@ -1,0 +1,38 @@
+file,line,encounter_id,rule,severity,field,text
+encounters.csv,106,E000105,SP011,error,discharge,discharge is before arrival; it is ignored
+encounters.csv,360,E000359,SP012,warning,time_zero,no time zero by method 'criteria'
+encounters.csv,405,E000404,SP004,warning,weight_kg,fluids are due but the weight is missing
+encounters.csv,465,E000464,SP004,warning,weight_kg,fluids are due but the weight is missing
+encounters.csv,475,E000474,SP012,warning,time_zero,no time zero by method 'criteria'
+encounters.csv,766,E000765,SP004,warning,weight_kg,fluids are due but the weight is missing
+encounters.csv,787,E000786,SP011,error,discharge,discharge is before arrival; it is ignored
+encounters.csv,887,E000886,SP004,warning,weight_kg,fluids are due but the weight is missing
+encounters.csv,901,E000900,SP012,warning,time_zero,no time zero by method 'criteria'
+encounters.csv,907,E000111,SP001,error,encounter_id,already listed on line 112; this row is ignored
+encounters.csv,908,E000576,SP001,error,encounter_id,already listed on line 577; this row is ignored
+encounters.csv,909,E000614,SP001,error,encounter_id,already listed on line 615; this row is ignored
+events.csv,55,E000007,SP007,error,time,2026-05-25T00:00 is after the as-of time
+events.csv,138,E000018,SP010,warning,value,'testamycin' is not in the policy list
+events.csv,249,E000032,SP008,error,value,lactate '145.0' is not a number from 0.1 to 30
+events.csv,450,E000059,SP009,error,value,fluid volume -500 is negative
+events.csv,1146,E000158,SP003,error,time,lactate at 2026-01-23T11:12 is after discharge
+events.csv,1870,E000262,SP003,error,time,lactate at 2026-02-05T22:18 is after discharge
+events.csv,1904,E000267,SP009,error,value,fluid volume -500 is negative
+events.csv,2780,E000392,SP008,error,value,lactate '' is not a number from 0.1 to 30
+events.csv,2875,E000407,SP002,error,time,lactate at 2026-02-23T16:37 is before arrival
+events.csv,3003,E000425,SP002,error,time,lactate at 2026-02-26T08:11 is before arrival
+events.csv,3358,E000475,SP006,error,value,fluid volume 'lots' is not a number
+events.csv,3807,E000537,SP007,error,time,2026-05-24T00:00 is after the as-of time
+events.csv,3898,E000549,SP007,error,time,2026-05-25T00:00 is after the as-of time
+events.csv,4127,E000581,SP006,error,time,'2026-02-30T09:00' is not a timestamp
+events.csv,4426,E000624,SP010,warning,value,'testamycin' is not in the policy list
+events.csv,4455,E000628,SP005,warning,event_type,'vitals' is not a known event type
+events.csv,4729,E000667,SP002,error,time,lactate at 2026-03-31T09:47 is before arrival
+events.csv,4813,E000676,SP008,error,value,lactate 'n/a' is not a number from 0.1 to 30
+events.csv,5080,E000712,SP006,error,time,'yesterday' is not a timestamp
+events.csv,5176,E000727,SP003,error,time,lactate at 2026-04-09T01:29 is after discharge
+events.csv,5241,E000735,SP008,error,value,lactate 'high' is not a number from 0.1 to 30
+events.csv,5879,E000822,SP005,warning,event_type,'sepsis_alert' is not a known event type
+events.csv,5982,E000835,SP010,warning,value,'testamycin' is not in the policy list
+events.csv,6183,E000863,SP005,warning,event_type,'consult' is not a known event type
+events.csv,6473,E999999,SP006,error,encounter_id,'E999999' is not in encounters.csv
