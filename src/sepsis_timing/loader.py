@@ -145,7 +145,7 @@ def parse_rows(enc_rows: Iterable[Mapping[str, str]], ev_rows: Iterable[Mapping[
                 _issue(issues, EV_FILE, line, eid, "SP008", "value",
                        f"lactate {value!r} is not a number from {policy.lactate_min:g} to "
                        f"{policy.lactate_max:g}")
-                number = None
+                continue
         elif etype == "fluid":
             number = _number(value)
             if number is None:

@@ -37,6 +37,20 @@ def test_time_zero_needs_both_criteria(types):
     assert time_zero(d.encounters[0], POLICY) is None
 
 
+def test_time_zero_finds_a_later_qualifying_pair():
+    evs = [ev("E1", "organ_dysfunction", 0), ev("E1", "suspicion", 600),
+           ev("E1", "organ_dysfunction", 660)]
+    d = ds([enc()], evs)
+    assert time_zero(d.encounters[0], POLICY) == T0 + timedelta(minutes=600)
+
+
+def test_time_zero_latest_anchor_uses_first_completed_pair():
+    p = with_policy(anchor="latest")
+    evs = [ev("E1", "suspicion", 0), ev("E1", "organ_dysfunction", 30),
+           ev("E1", "organ_dysfunction", 90)]
+    assert time_zero(ds([enc()], evs, p).encounters[0], p) == T0 + timedelta(minutes=30)
+
+
 def test_time_zero_triage_method():
     p = with_policy(method="triage")
     d = ds([enc()], [ev("E1", "triage", -20), *criteria()], p)
@@ -157,9 +171,9 @@ def test_repeat_lactate_window_edge():
     assert status(one(base + [ev("E1", "lactate", 360, "2.0")]), "repeat_lactate") == "met"
 
 
-def test_repeat_lactate_na_when_initial_value_unusable():
+def test_unusable_lactate_value_does_not_count_as_drawn():
     c = one(clean(lactate="high"))
-    assert status(c, "repeat_lactate") == "na" and status(c, "lactate") == "met"
+    assert status(c, "repeat_lactate") == "na" and status(c, "lactate") == "missed"
 
 
 def test_repeat_must_follow_the_first_lactate():
@@ -428,8 +442,9 @@ def test_delay_counts_never_done():
     assert d["never"] == 1 and d["median"] is None and d["p90"] is None
 
 
-def test_delay_rows_cover_every_step():
-    assert [d["step"] for d in run([enc()], clean()).delays] == list(STEPS)
+def test_delay_rows_cover_every_timed_step():
+    timed = [s for s in STEPS if s != "cultures_first"]
+    assert [d["step"] for d in run([enc()], clean()).delays] == timed
 
 
 def test_totals():

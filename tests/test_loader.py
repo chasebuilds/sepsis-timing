@@ -160,7 +160,7 @@ def test_no_as_of_skips_future_check():
 def test_lactate_value_bad(raw):
     d = ds([enc()], [ev("E1", "lactate", 0, raw)])
     assert [i.rule for i in d.issues] == ["SP008"]
-    assert d.encounters[0].events[0].number is None
+    assert d.encounters[0].events == []  # a flagged event is left out of the analysis
 
 
 @pytest.mark.parametrize("raw,num", [("0.1", 0.1), ("30", 30.0), ("2.4", 2.4), (" 3 ", 3.0)])

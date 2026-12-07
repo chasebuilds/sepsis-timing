@@ -909,16 +909,6 @@
       "late": 117
     },
     {
-      "step": "cultures_first",
-      "n": 688,
-      "timed": 0,
-      "never": 688,
-      "median": null,
-      "p90": null,
-      "window": null,
-      "late": 0
-    },
-    {
       "step": "repeat_lactate",
       "n": 432,
       "timed": 419,

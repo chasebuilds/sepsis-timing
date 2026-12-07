@@ -94,7 +94,7 @@ types: `triage`, `suspicion` (documented suspicion of infection), `organ_dysfunc
 
 | Term | Meaning |
 | --- | --- |
-| time zero | set by `[time_zero]` in the policy: `triage` (first triage event), `criteria` (suspicion of infection and organ dysfunction documented within the window of each other; the earliest or latest of the two), or `criteria_then_triage`. The example policy anchors on the earliest criterion; SEP-1-style programs usually anchor on the later one, so set `anchor = "latest"` to match yours. No time zero means the encounter is flagged `SP012` and left out |
+| time zero | set by `[time_zero]` in the policy: `triage` (first triage event), `criteria` (suspicion of infection and organ dysfunction documented within the window of each other; the first such pair to be complete is used, and its earliest or latest time becomes time zero), or `criteria_then_triage`. The example policy anchors on the earliest criterion; SEP-1-style programs usually anchor on the later one, so set `anchor = "latest"` to match yours. No time zero means the encounter is flagged `SP012` and left out |
 | met | the first qualifying event falls from the step's lookback before time zero to its window after |
 | missed | the step was due and was late or never done; late events still count toward the delay |
 | not applicable | the step was not due, or cannot be assessed (for example fluids with no weight) |
@@ -103,7 +103,7 @@ types: `triage`, `suspicion` (documented suspicion of infection), `organ_dysfunc
 | repeat lactate | due when the initial lactate is above the elevated value; met by a later lactate inside its window |
 | crystalloid volume | due when hypotension is documented within the trigger window or the initial lactate is at or above the high value; met when the running total reaches the mL/kg target times the weight |
 | vasopressors | due only for persistent hypotension |
-| delay | minutes from time zero to the first step event, never negative; median and p90 use linear interpolation (R type 7, Excel PERCENTILE.INC) |
+| delay | minutes from time zero to the first step event, never negative; median and p90 use linear interpolation (R type 7, Excel PERCENTILE.INC). Cultures before antibiotics is an ordering check and has no delay |
 | shift, month, weekday | taken from time zero; the day shift hours are set in the policy |
 | failing step | among encounters that missed the bundle, the share that missed each step |
 | exclusions | encounters left out of every rate: dispositions and arrival locations named in the policy, short stays, unusable records, and no time zero |

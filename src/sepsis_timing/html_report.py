@@ -78,7 +78,7 @@ def _tile(k: str, v: str, hi: bool = False) -> str:
 
 def _table(headers: list[str], rows: list[list[Any]], left: int = 1,
            ids: list[str] | None = None, table_id: str = "") -> str:
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     body = []
     for k, r in enumerate(rows):
@@ -188,12 +188,16 @@ def timeline_svg(case: dict, an: Analysis) -> str:
             start = max(lo, -sp.lookback_h * 60)
             p.append(f'<rect class="win" x="{x(start):.1f}" y="{y + 8}" '
                      f'width="{max(x(end) - x(start), 1):.1f}" height="14" rx="7"><title>'
-                     f'{_e(label)} window, 0 to {_g(end)} min</title></rect>')
+                     f'{_e(label)} window, {_g(-sp.lookback_h * 60)} to {_g(end)} min'
+                     '</title></rect>')
+        seen = 0
         for t, m, v in evs:
             if t != etype:
                 continue
-            late = step is not None and step != "lactate" and m > (
-                an.policy.steps[step].window_h or 0) * 60
+            # The first lactate is judged on its own window, later ones on the repeat window.
+            win = step if step != "lactate" or not seen else "repeat_lactate"
+            seen += 1
+            late = step is not None and m > (an.policy.steps[win].window_h or 0) * 60
             cls = "late" if late else "ok" if step else ""
             p.append(f'<circle class="dot {cls}" cx="{x(m):.1f}" cy="{y + 15}" r="5"><title>'
                      f'{_e(label)} {_e(v)} at {m:+.0f} min</title></circle>')

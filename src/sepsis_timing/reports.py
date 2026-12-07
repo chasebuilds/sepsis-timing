@@ -77,8 +77,9 @@ def to_text(an: Analysis) -> str:
                       [[g["key"], g["n"], g["met"], f"{g['pct']}%"] for g in an.groups[dim]])
     out += ["", "Delay from time zero (minutes)"]
     out += _table(["step", "timed", "never", "median", "p90", "window"],
-                  [[STEP_LABELS[d["step"]], d["timed"], d["never"], d["median"], d["p90"],
-                    d["window"]] for d in an.delays])
+                  [[STEP_LABELS[d["step"]], d["timed"], d["never"],
+                    *("-" if d[k] is None else d[k] for k in ("median", "p90", "window"))]
+                   for d in an.delays])
     f = an.fluids
     out += ["", f"Fluids: {f['met']} of {f['n']} met the weight-based target "
             f"({f['pct']}%); median {f['median_ml_per_kg']} mL/kg given in the window.",

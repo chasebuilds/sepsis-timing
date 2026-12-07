@@ -73,10 +73,15 @@ def time_zero(enc: Encounter, policy: Policy) -> datetime | None:
     triage = next((e.time for e in enc.events if e.type == "triage"), None)
     if policy.method == "triage":
         return triage
-    sus = next((e.time for e in enc.events if e.type == "suspicion"), None)
-    org = next((e.time for e in enc.events if e.type == "organ_dysfunction"), None)
-    if sus and org and abs(sus - org) <= timedelta(hours=policy.criteria_window_h):
-        return min(sus, org) if policy.anchor == "earliest" else max(sus, org)
+    # The first moment both criteria stand within the window of each other, so an early
+    # unrelated finding does not hide a later qualifying pair.
+    sus = [e.time for e in enc.events if e.type == "suspicion"]
+    org = [e.time for e in enc.events if e.type == "organ_dysfunction"]
+    win = timedelta(hours=policy.criteria_window_h)
+    pairs = [(max(s, o), min(s, o)) for s in sus for o in org if abs(s - o) <= win]
+    if pairs:
+        late, early = min(pairs)
+        return early if policy.anchor == "earliest" else late
     return triage if policy.method == "criteria_then_triage" else None
 
 
@@ -210,8 +215,10 @@ def group_rows(cases: list[Case], dim: str, keys: list[str] | None = None) -> li
 def _delay_rows(cases: list[Case], policy: Policy) -> list[dict]:
     out = []
     for s in STEPS:
+        if policy.steps[s].window_h is None:
+            continue  # an ordering check, not a timed step: it has no delay
         due = [c for c in cases if c.steps[s].status != "na"]
-        ds = [c.steps[s].delay for c in due if c.steps[s].delay is not None]
+        ds =[c.steps[s].delay for c in due if c.steps[s].delay is not None]
         w = policy.steps[s].window_h
         out.append({
             "step": s, "n": len(due), "timed": len(ds), "never": len(due) - len(ds),

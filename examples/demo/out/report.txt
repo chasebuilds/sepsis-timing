@@ -55,14 +55,13 @@ Sat      116  72   62.1%
 Sun      103  58   56.3%
 
 Delay from time zero (minutes)
-step                         timed  never  median  p90    window
-Initial lactate              830    11     36.0    76.2   180.0
-Blood cultures               830    11     41.0    84.0   180.0
-Broad-spectrum antibiotic    805    36     88.0    256.8  180.0
-Cultures before antibiotics  0      688    None    None   None
-Repeat lactate               419    13     218.0   404.4  360.0
-Crystalloid volume           268    47     106.0   201.6  180.0
-Vasopressors                 84     4      118.5   414.5  360.0
+step                       timed  never  median  p90    window
+Initial lactate            830    11     36.0    76.2   180.0
+Blood cultures             830    11     41.0    84.0   180.0
+Broad-spectrum antibiotic  805    36     88.0    256.8  180.0
+Repeat lactate             419    13     218.0   404.4  360.0
+Crystalloid volume         268    47     106.0   201.6  180.0
+Vasopressors               84     4      118.5   414.5  360.0
 
 Fluids: 229 of 315 met the weight-based target (72.7%); median 33.2 mL/kg given in the window.
 Cultures before antibiotics: 635 of 688 (92.3%).
